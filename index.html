@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9a6b12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vanshika Bills">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%239a6b12'/%3E%3Ctext x='64' y='82' font-size='64' text-anchor='middle' fill='%23fff'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%239a6b12'/%3E%3Ctext x='64' y='82' font-size='64' text-anchor='middle' fill='%23fff'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<title>Vanshika Jewellers – Billing</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2118;--mu:#7a6d5e;--ac:#9a6b12;--ac2:#f3e7cc;--bd:#e6dccb;--er:#b3261e;--ok:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120e;--card:#211c15;--tx:#f1e9dc;--mu:#a99b87;--ac:#e0b04c;--ac2:#33291a;--bd:#3a3226;--er:#ff8a80;--ok:#81c784;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120e;--card:#211c15;--tx:#f1e9dc;--mu:#a99b87;--ac:#e0b04c;--ac2:#33291a;--bd:#3a3226;--er:#ff8a80;--ok:#81c784;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 96px}
+h1{font:600 22px Georgia,serif;margin:0}h2{font-size:18px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rate{background:var(--ac2);border-radius:14px;padding:14px}.rate b{font-size:22px;display:block}.rate small,.mu{color:var(--mu)}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 4px}
+input,select{width:100%;min-height:48px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);padding:8px 12px;font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button{min-height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 16px inherit;padding:8px 16px;cursor:pointer}
+.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-size:18px;min-height:58px;width:100%}
+:root[data-theme="dark"] .pri{color:#15120e}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pri{color:#15120e}}
+.danger{background:var(--er);color:#fff;border-color:var(--er)}
+.danger-out{color:var(--er);border-color:var(--er);background:transparent}
+.sm-btn{min-height:38px;padding:6px 12px;font-size:14px}
+.item{border:1px dashed var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:4px 0;gap:8px}.grand{font-size:20px;font-weight:700;border-top:1px solid var(--bd);margin-top:6px;padding-top:10px}
+.err{color:var(--er);font-weight:600;margin:8px 0}.hint{font-size:12px;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;border:0;border-radius:0;background:none;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--ac)}nav span{font-size:20px}
+.list{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--bd)}.list:last-child{border:0}
+.list.tap{cursor:pointer;border-radius:10px;transition:background .15s}.list.tap:hover{background:var(--ac2)}
+.list-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bill{background:#fff;color:#222;border:1px solid #ddd;border-radius:8px;padding:20px}
+.bill h1{text-align:center;color:#7a5410}.bill table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.bill th,.bill td{border-bottom:1px solid #e5e5e5;padding:6px 4px;text-align:left}.bill .r{text-align:right}
+.scroll{overflow-x:auto}.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1 1 auto;min-height:42px;font-size:14px;padding:6px 10px}.seg .on{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.bill .grand{border-color:#ddd}.bill .tot{color:#222}
+.hsum{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu);padding:8px 0 4px;border-bottom:1px solid var(--bd);margin-bottom:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ac2);color:var(--tx);border:1px solid var(--bd)}
+.pill.ok{color:var(--ok);border-color:var(--ok);background:transparent}
+.pill.warn{color:var(--ac);border-color:var(--ac)}
+.codebox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:220px;overflow:auto;white-space:pre;margin:8px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 8px}.modal p{margin:0 0 14px;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+@media print{body *{visibility:hidden}.bill,.bill *{visibility:visible}.bill{position:absolute;left:0;top:0;width:100%;border:0}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body><div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const DEFAULT_CLOUD_URL="https://script.google.com/macros/s/AKfycbwiIPiSO5tcqF2W5X-L3VIhd1XFzv2Pjon2stBUJ2Szw3CHsthTwRAGwY7CkxEkww/exec";
+const L={en:{dash:"Home",bill:"New Bill",hist:"History",set:"Settings",today:"Today’s Rates",gold:"Gold",silver:"Silver",upd:"Last updated",create:"Create New Bill",recent:"Recent Bills",rates:"Update Rates",save:"Save",cust:"Customer",name:"Customer name",mob:"Mobile number",items:"Items",add:"+ Add Item",iname:"Item name (e.g. Ring)",metal:"Metal",purity:"Purity",wt:"Weight",unit:"Unit",gram:"Gram (g)",mg:"Milligram (mg)",rate:"Rate",mk:"Making Charges",disc:"Discount (₹)",itot:"Item total",sub:"Metal value",mkt:"Total making",dsc:"Discount",gst:"GST",grand:"Grand Total",prev:"Preview Bill",remove:"Remove",lang:"Language",theme:"Theme",light:"Light",dark:"Dark",shop:"Shop information",addr:"Address",phone:"Phone",gstin:"GSTIN",gstr:"GST %",thanks:"Thank you for shopping at Vanshika Jewellers. Visit again!",back:"← Back",search:"Search by bill no, name or mobile",eName:"Enter customer name",eMob:"Enter a valid 10-digit mobile number",eItem:"Each item needs name, weight and rate (no negative values)",billno:"Bill No",date:"Date",item:"Item",amt:"Amount",wtl:"Weight",perg:"per gram",none:"No bills yet",gen:"Generate Bill",share:"Share Bill",wa:"WhatsApp",sms:"SMS",pdf:"Download PDF",print:"Print",other:"Other apps",wait:"Preparing PDF…",attach:"PDF saved. Attach it in the WhatsApp chat.",shareErr:"Could not share. Try the PDF button.",done:"Done",eSave:"Could not save the bill. Storage may be full.",saved:"Bill saved",rhist:"Rate History",manual:"Manual rate",gr:"Gold Rate",sr:"Silver Rate",ph:"Rates are saved in this browser. Old bills keep their original rates.",all:"All",fToday:"Today",fMonth:"This Month",fCustom:"Date Range",from:"From",to:"To",clear:"Clear",noMatch:"No bills match your search.",billsCnt:"bills",billCnt:"bill",del:"Delete",delTitle:"Delete Bill?",delMsg:"Permanently delete this bill? This cannot be undone.",cancel:"Cancel",deleted:"Bill deleted",view:"View",tapHint:"Tap any bill to view, reprint, download PDF or re-share.",cloud:"Cloud Sync",cloudConnected:"Connected & locked to shop Google Sheet. Bills save locally first and sync automatically.",cloudUrl:"Google Apps Script Web App URL",saveSync:"Save & Sync",syncNow:"Sync Now",syncing:"Syncing…",synced:"Synced",syncFail:"Saved locally. Cloud sync failed — check internet.",localOnly:"Local only",pending:"pending sync",setupGuide:"Setup Script & Steps",copyScript:"Copy Script",copied:"Script copied!",badUrl:"Enter a valid https://script.google.com/... URL",backup:"Backup, Restore & Export",dlJson:"Download Backup (.json)",restJson:"Restore Backup",dlCsv:"Export Excel CSV",restTitle:"Restore Backup?",restMsg:"This will merge backed-up bills with your current device and update rates/shop settings.",restOk:"Backup restored",restBad:"Invalid backup file.",csvEmpty:"No bills to export yet.",close:"Close",lastSync:"Last synced"},
+hi:{dash:"होम",bill:"नया बिल",hist:"पुराने बिल",set:"सेटिंग्स",today:"आज के भाव",gold:"सोना",silver:"चांदी",upd:"अंतिम अपडेट",create:"नया बिल बनाएं",recent:"हाल के बिल",rates:"भाव बदलें",save:"सेव करें",cust:"ग्राहक",name:"ग्राहक का नाम",mob:"मोबाइल नंबर",items:"आइटम",add:"+ आइटम जोड़ें",iname:"आइटम का नाम (जैसे अंगूठी)",metal:"धातु",purity:"शुद्धता",wt:"वज़न",unit:"इकाई",gram:"ग्राम (g)",mg:"मिलीग्राम (mg)",rate:"भाव",mk:"मेकिंग चार्ज",disc:"छूट (₹)",itot:"आइटम का योग",sub:"धातु का मूल्य",mkt:"कुल मेकिंग",dsc:"छूट",gst:"जीएसटी",grand:"कुल राशि",prev:"बिल देखें",remove:"हटाएं",lang:"भाषा",theme:"थीम",light:"लाइट",dark:"डार्क",shop:"दुकान की जानकारी",addr:"पता",phone:"फ़ोन",gstin:"जीएसटीआईएन",gstr:"जीएसटी %",thanks:"वंशिका ज्वैलर्स से खरीदारी के लिए धन्यवाद। फिर पधारें!",back:"← वापस",search:"बिल नंबर, नाम या मोबाइल से खोजें",eName:"ग्राहक का नाम लिखें",eMob:"सही 10 अंकों का मोबाइल नंबर लिखें",eItem:"हर आइटम में नाम, वज़न और भाव ज़रूरी है (ऋणात्मक नहीं)",billno:"बिल नं.",date:"तारीख",item:"आइटम",amt:"राशि",wtl:"वज़न",perg:"प्रति ग्राम",none:"अभी कोई बिल नहीं",gen:"बिल बनाएं",share:"बिल भेजें",wa:"व्हाट्सऐप",sms:"एसएमएस",pdf:"PDF डाउनलोड",print:"प्रिंट",other:"अन्य ऐप",wait:"PDF बन रहा है…",attach:"PDF सेव हो गया — व्हाट्सऐप चैट में अटैच करें।",shareErr:"भेजा नहीं जा सका। PDF बटन आज़माएं।",done:"हो गया",eSave:"बिल सेव नहीं हो सका। स्टोरेज भरा हो सकता है।",saved:"बिल सेव हो गया",rhist:"भाव का इतिहास",manual:"हाथ से बदला भाव",gr:"सोने का भाव",sr:"चांदी का भाव",ph:"भाव इसी ब्राउज़र में सेव होते हैं। पुराने बिल में पुराना भाव ही रहता है।",all:"सभी",fToday:"आज",fMonth:"इस महीने",fCustom:"तारीख चुनें",from:"कब से",to:"कब तक",clear:"हटाएं",noMatch:"कोई मिलता-जुलता बिल नहीं मिला।",billsCnt:"बिल",billCnt:"बिल",del:"हटाएं",delTitle:"बिल हटाएं?",delMsg:"क्या आप यह बिल हमेशा के लिए हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।",cancel:"रद्द करें",deleted:"बिल हटा दिया गया",view:"देखें",tapHint:"किसी भी बिल पर टैप करके उसे देखें, प्रिंट करें, PDF डाउनलोड करें या दोबारा भेजें।",cloud:"ऑनलाइन क्लाउड सिंक",cloudConnected:"दुकान की Google Sheet से सुरक्षित रूप से जुड़ा हुआ है। बिल पहले फ़ोन में सेव होते हैं और अपने-आप ऑनलाइन सिंक हो जाते हैं।",cloudUrl:"Google Apps Script वेब ऐप URL",saveSync:"सेव व सिंक करें",syncNow:"अभी सिंक करें",syncing:"सिंक हो रहा है…",synced:"सिंक हो गया",syncFail:"फ़ोन में सेव है। ऑनलाइन सिंक नहीं हुआ — इंटरनेट जांचें।",localOnly:"केवल फ़ोन में",pending:"सिंक बाकी",setupGuide:"सेटअप स्क्रिप्ट व तरीका",copyScript:"स्क्रिप्ट कॉपी करें",copied:"स्क्रिप्ट कॉपी हो गई!",badUrl:"सही https://script.google.com/... लिंक डालें",backup:"बैकअप, रीस्टोर व एक्सपोर्ट",dlJson:"बैकअप डाउनलोड (.json)",restJson:"बैकअप रीस्टोर करें",dlCsv:"Excel CSV डाउनलोड",restTitle:"बैकअप रीस्टोर करें?",restMsg:"बैकअप के बिल आपके फ़ोन के बिलों में जुड़ जाएंगे और भाव/दुकान की जानकारी अपडेट हो जाएगी।",restOk:"बैकअप रीस्टोर हो गया",restBad:"बैकअप फ़ाइल सही नहीं है।",csvEmpty:"एक्सपोर्ट करने के लिए अभी कोई बिल नहीं है।",close:"बंद करें",lastSync:"अंतिम सिंक"}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const savedSync=ld("vj_sync",{url:DEFAULT_CLOUD_URL,last:"",delQueue:[]});
+savedSync.url=DEFAULT_CLOUD_URL;
+const S={lang:ld("vj_lang","en"),theme:ld("vj_theme",null),view:"dash",
+ rates:ld("vj_rates",{g24:135000,g22:125000,g20:114000,g18:102000,silver:150000,at:new Date().toISOString()}),
+ shop:ld("vj_shop",{name:"Vanshika Jewellers",addr:"Main Bazaar, Ropar, Punjab",phone:"98765 43210",gstin:"",gst:3}),
+ cust:{name:"",mob:""},items:[],err:"",rh:ld("vj_rh",[]),bills:ld("vj_bills",[]),cur:null,
+ prevFrom:"bill",hq:"",hd:"all",hfrom:"",hto:"",delTarget:null,
+ sync:savedSync,syncBusy:false,modalType:"",restoreData:null};
+let toastTimer=null;
+function showToast(msg){const el=$("#toast");if(!el)return;el.innerHTML=msg?`<div class="toast">${esc(msg)}</div>`:"";clearTimeout(toastTimer);if(msg)toastTimer=setTimeout(()=>{if($("#toast"))$("#toast").innerHTML=""},3200)}
+function localYMD(d){const dt=new Date(d);if(isNaN(dt))return"";return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")}
+function nextNo(){const y=new Date().getFullYear(),n=S.bills.filter(b=>b.no.startsWith("VJ-"+y+"-")).reduce((m,b)=>Math.max(m,+b.no.split("-")[2]||0),0)+1;return `VJ-${y}-${String(n).padStart(4,"0")}`}
+const t=k=>L[S.lang][k]||L.en[k]||k;
+const inr=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2});
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PUR={gold:["24K","22K","20K","18K"],silver:["999","925"]};
+const rateFor=(m,p)=>m==="gold"?S.rates["g"+parseInt(p)]:S.rates.silver;
+const unitLbl=m=>m==="gold"?"₹ / 10g":"₹ / kg";
+const newItem=()=>({name:"",metal:"gold",purity:"22K",w:"",unit:"g",rate:S.rates.g22,mk:"",disc:"",open:true});
+function calc(i){const w=+i.w||0,wg=i.unit==="mg"?w/1000:w,rpg=i.metal==="gold"?(+i.rate||0)/10:(+i.rate||0)/1000;
+ const val=wg*rpg,mk=wg*(+i.mk||0),d=+i.disc||0;return{wg,rpg,val,mk,d,total:val+mk-d}}
+function totals(){let v=0,m=0,d=0;S.items.forEach(i=>{const c=calc(i);v+=c.val;m+=c.mk;d+=c.d});
+ const tx=v+m-d,g=tx*(+S.shop.gst||0)/100;return{v,m,d,g,grand:Math.round(tx+g)}}
+function applyTheme(){const r=document.documentElement;S.theme?r.setAttribute("data-theme",S.theme):r.removeAttribute("data-theme");r.lang=S.lang}
+function go(v){if(v!=="prev"){S.cur=null;S.prevFrom="bill"}S.view=v;S.err="";render();scrollTo(0,0)}
+function openBill(no,from){const b=S.bills.find(x=>x.no===no);if(!b)return;S.cur=b;S.prevFrom=from||"hist";S.view="prev";S.err="";render();scrollTo(0,0)}
+function pendingCount(){return S.bills.filter(b=>b._synced===false).length+(S.sync.delQueue?S.sync.delQueue.length:0)}
+async function cloudPost(payload){if(!S.sync.url)return false;
+ const res=await fetch(S.sync.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+ if(!res.ok)throw new Error("HTTP "+res.status);const j=await res.json();return !!(j&&j.ok)}
+async function syncNow(silent){if(!S.sync.url||S.syncBusy)return;S.syncBusy=true;render();
+ try{
+  const unsynced=S.bills.filter(b=>b._synced===false).map(({_synced,...rest})=>rest);
+  const dels=S.sync.delQueue||[];
+  if(unsynced.length||dels.length){
+   await cloudPost({action:"syncBatch",bills:unsynced,deletes:dels});
+   S.bills.forEach(b=>{if(b._synced===false)b._synced=true});
+   S.sync.delQueue=[];
+  }
+  const res=await fetch(S.sync.url+"?t="+Date.now());
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  if(data&&Array.isArray(data.bills)){
+   const map=new Map();
+   S.bills.forEach(b=>map.set(b.no,b));
+   data.bills.forEach(cb=>{if(cb&&cb.no&&!map.has(cb.no))map.set(cb.no,{...cb,_synced:true})});
+   S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
+   sv("vj_bills",S.bills);
+  }
+  if(data&&data.rates&&data.rates.at&&String(data.rates.at)>String(S.rates.at||"")){
+   S.rates=data.rates;sv("vj_rates",S.rates);
+  }
+  S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);
+  if(!silent)showToast(t("synced"));
+ }catch(e){if(!silent)showToast(t("syncFail"))}
+ S.syncBusy=false;render()}
+async function pushBillBg(b){if(!S.sync.url)return;
+ try{const {_synced,...clean}=b;await cloudPost({action:"saveBill",bill:clean});b._synced=true;sv("vj_bills",S.bills);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}catch(e){}}
+async function pushDeleteBg(no){if(!S.sync.url)return;
+ try{await cloudPost({action:"deleteBill",no});S.sync.delQueue=(S.sync.delQueue||[]).filter(x=>x!==no);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}catch(e){}}
+async function pushRatesBg(r){if(!S.sync.url)return;
+ try{await cloudPost({action:"saveRates",rates:r});S.sync.last=new Date().toISOString();sv("vj_sync",S.sync)}catch(e){}}
+function closeModal(){S.delTarget=null;S.modalType="";S.restoreData=null;renderModal()}
+function askDel(no,e){if(e)e.stopPropagation();S.delTarget=no;S.modalType="del";renderModal()}
+function confirmDel(){const no=S.delTarget;closeModal();if(!no)return;
+ S.bills=S.bills.filter(b=>b.no!==no);sv("vj_bills",S.bills);
+ if(S.sync.url){S.sync.delQueue=S.sync.delQueue||[];if(!S.sync.delQueue.includes(no))S.sync.delQueue.push(no);sv("vj_sync",S.sync);pushDeleteBg(no)}
+ showToast(t("deleted"));
+ if(S.cur&&S.cur.no===no){const dest=S.prevFrom==="dash"?"dash":"hist";S.cur=null;go(dest)}else{render()}}
+function downloadBackup(){const payload={app:"VanshikaJewellers",exportedAt:new Date().toISOString(),bills:S.bills,rates:S.rates,rh:S.rh,shop:S.shop};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ dl("vanshika-backup-"+localYMD(new Date())+".json",blob)}
+function exportCsv(){if(!S.bills.length){showToast(t("csvEmpty"));return}
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const head=["Bill No","Date","Customer","Mobile","Items","Metal Value","Making","Discount","GST %","GST Amt","Grand Total"];
+ const rows=S.bills.map(b=>{
+  const items=(b.items||[]).map(i=>`${i.name} (${i.metal}${i.purity?" "+i.purity:""}, ${i.w}${i.unit})`).join("; ");
+  return [b.no,b.date,b.cust.name,b.cust.mob,items,b.v,b.m,b.d,b.shop.gst,b.g,b.t].map(q).join(",")});
+ const blob=new Blob(["\uFEFF"+head.map(q).join(",")+"\n"+rows.join("\n")],{type:"text/csv;charset=utf-8"});
+ dl("vanshika-bills-"+localYMD(new Date())+".csv",blob)}
+function handleRestoreFile(inp){const f=inp.files&&inp.files[0];if(!f)return;
+ const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);
+  if(!d||!Array.isArray(d.bills))throw new Error("bad");
+  S.restoreData=d;S.modalType="restore";renderModal()}catch(e){showToast(t("restBad"))}inp.value=""};rd.readAsText(f)}
+function confirmRestore(){const d=S.restoreData;closeModal();if(!d)return;
+ const map=new Map();S.bills.forEach(b=>map.set(b.no,b));
+ d.bills.forEach(b=>{if(b&&b.no&&!map.has(b.no))map.set(b.no,{...b,_synced:false})});
+ S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
+ sv("vj_bills",S.bills);
+ if(d.rates){S.rates=d.rates;sv("vj_rates",S.rates)}
+ if(Array.isArray(d.rh)){S.rh=d.rh.slice(0,30);sv("vj_rh",S.rh)}
+ if(d.shop){S.shop=d.shop;sv("vj_shop",S.shop)}
+ showToast(t("restOk"));render();if(S.sync.url)syncNow(true)}
+function renderModal(){const el=$("#modal");if(!el)return;
+ if(S.modalType==="del"&&S.delTarget){
+  const b=S.bills.find(x=>x.no===S.delTarget);if(!b){closeModal();return}
+  el.innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true">
+  <h2>${t("delTitle")}</h2><p><b>${esc(b.no)}</b> · ${esc(b.cust.name)} (${inr(b.t)})<br>${t("delMsg")}</p>
+  <div class="row"><button onclick="closeModal()">${t("cancel")}</button><button class="danger" onclick="confirmDel()">${t("del")}</button></div></div></div>`;return}
+ if(S.modalType==="restore"&&S.restoreData){
+  el.innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true">
+  <h2>${t("restTitle")}</h2><p>${S.restoreData.bills.length} ${t("billsCnt")} · ${t("restMsg")}</p>
+  <div class="row"><button onclick="closeModal()">${t("cancel")}</button><button class="pri" style="min-height:48px;font-size:16px" onclick="confirmRestore()">${t("restJson")}</button></div></div></div>`;return}
+ el.innerHTML=""}
+function syncBadge(){if(!S.sync.url)return `<button class="pill" onclick="go('set')">📱 ${t("localOnly")}</button>`;
+ if(S.syncBusy)return `<span class="pill warn">⏳ ${t("syncing")}</span>`;
+ const p=pendingCount();
+ if(p>0)return `<button class="pill warn" onclick="syncNow(false)">☁️ ${p} ${t("pending")}</button>`;
+ return `<button class="pill ok" onclick="syncNow(false)">☁️ ${t("synced")}</button>`}
+function bl(a,from,showDel){if(!a.length)return `<p class="mu">${S.view==="hist"&&S.bills.length?t("noMatch"):t("none")}</p>`;
+ return a.map(b=>`<div class="list tap" onclick="openBill('${esc(b.no)}','${from}')">
+ <div><b>${esc(b.no)}</b>${b._synced===false&&S.sync.url?` <span class="hint">⏳</span>`:""}<br><span class="mu">${esc(b.cust.name)}${from==="hist"?" · "+esc(b.cust.mob):""}<br>${esc(b.date)}</span></div>
+ <div class="list-act"><b>${inr(b.t)}</b>${showDel?`<button class="sm-btn danger-out" aria-label="${t("del")}" onclick="askDel('${esc(b.no)}',event)">🗑️</button>`:""}</div></div>`).join("")}
+function filterBills(){const q=S.hq.trim().toLowerCase(),now=new Date(),todayYMD=localYMD(now),ym=todayYMD.slice(0,7);
+ return S.bills.filter(b=>{
+  if(q){const hit=b.no.toLowerCase().includes(q)||b.cust.name.toLowerCase().includes(q)||String(b.cust.mob).toLowerCase().includes(q);if(!hit)return false}
+  const bymd=localYMD(b.iso);
+  if(S.hd==="today"&&bymd!==todayYMD)return false;
+  if(S.hd==="month"&&bymd.slice(0,7)!==ym)return false;
+  if(S.hd==="custom"){if(S.hfrom&&bymd<S.hfrom)return false;if(S.hto&&bymd>S.hto)return false}
+  return true})}
+function renderHistList(){const list=filterBills(),sum=list.reduce((s,b)=>s+(+b.t||0),0);
+ const hs=$("#hsum"),hl=$("#hlist");
+ if(hs)hs.innerHTML=`<span>${list.length} ${list.length===1?t("billCnt"):t("billsCnt")}</span><b>${inr(sum)}</b>`;
+ if(hl)hl.innerHTML=bl(list,"hist",true)}
+function setDateFilter(mode){S.hd=mode;if(mode!=="custom"){S.hfrom="";S.hto=""}render()}
+function clearHistFilters(){S.hq="";S.hd="all";S.hfrom="";S.hto="";render()}
+function render(){applyTheme();const V={dash,bill,prev,hist,set}[S.view];$("#app").innerHTML=V();
+ const tabs=[["dash","🏠"],["bill","🧾"],["hist","🕘"],["set","⚙️"]];
+ $("#nav").innerHTML=tabs.map(([k,i])=>`<button class="${S.view===k||(k==="bill"&&S.view==="prev"&&S.prevFrom==="bill")||(k==="hist"&&S.view==="prev"&&S.prevFrom==="hist")?"on":""}" onclick="go('${k}')"><span>${i}</span>${t(k)}</button>`).join("");
+ if(S.view==="bill")upd();
+ if(S.view==="hist")renderHistList();
+ renderModal()}
+function dash(){const r=S.rates,dt=new Date(r.at).toLocaleString(S.lang==="hi"?"hi-IN":"en-IN",{dateStyle:"medium",timeStyle:"short"});
+ return `<div class="tot"><h1>💎 ${esc(S.shop.name)}</h1>${syncBadge()}</div><p class="mu">${t("today")}</p>
+ <div class="card"><div class="rates"><div class="rate"><small>${t("gold")} 22K</small><b>${inr(r.g22)}</b><small>/ 10g · ${inr(r.g22/10)} / g</small></div>
+ <div class="rate"><small>${t("silver")}</small><b>${inr(r.silver)}</b><small>/ kg · ${inr(r.silver/1000)} / g</small></div></div>
+ <p class="hint">${t("upd")}: ${dt}</p><button onclick="go('set');setTimeout(()=>{const rc=$('#rc');if(rc)rc.scrollIntoView()},0)">${t("rates")}</button></div>
+ <button class="pri" onclick="S.items=[newItem()];go('bill')">${t("create")}</button>
+ <div class="card" style="margin-top:12px"><h2>${t("recent")}</h2>${bl(S.bills.slice(0,3),"dash",false)}</div>`}
+function addItem(){S.items.forEach(x=>x.open=false);S.items.push(newItem());itemsRender()}
+function openItem(i){S.items.forEach((x,j)=>x.open=j===i);itemsRender()}
+function itemHTML(it,i){if(!it.open)return `<div class="item" data-i="${i}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${esc(it.name)||"—"}</b><br><span class="mu">${t(it.metal)}${it.purity?" "+it.purity:""} · ${it.w||0}${it.unit}</span></div><b class="it">₹0</b><button aria-label="Edit" onclick="openItem(${i})">✎</button></div></div>`;
+ const pu=PUR[it.metal].map(p=>`<option ${p===it.purity?"selected":""}>${p}</option>`).join("");
+ return `<div class="item" data-i="${i}"><div class="row"><div><label>${t("iname")}</label><input data-f="name" value="${esc(it.name)}"></div>
+ <div><label>${t("metal")}</label><select data-f="metal"><option value="gold" ${it.metal==="gold"?"selected":""}>${t("gold")}</option><option value="silver" ${it.metal==="silver"?"selected":""}>${t("silver")}</option></select></div>
+ ${it.metal==="gold"?`<div><label>${t("purity")}</label><select data-f="purity">${pu}</select></div>`:""}</div>
+ <div class="row"><div><label>${t("wt")}</label><input data-f="w" type="number" inputmode="decimal" min="0" step="any" value="${it.w}"></div>
+ <div><label>${t("unit")}</label><select data-f="unit"><option value="g" ${it.unit==="g"?"selected":""}>${t("gram")}</option><option value="mg" ${it.unit==="mg"?"selected":""}>${t("mg")}</option></select></div></div>
+ <div class="row"><div><label>${t(it.metal==="gold"?"gr":"sr")} (${unitLbl(it.metal)})</label><input data-f="rate" type="number" inputmode="decimal" min="0" step="any" value="${it.rate}"><span class="hint rn"></span></div>
+ <div><label>${t("mk")} (₹ / g)</label><input data-f="mk" type="number" inputmode="decimal" min="0" step="any" value="${it.mk}"></div>
+ <div><label>${t("disc")}</label><input data-f="disc" type="number" inputmode="decimal" min="0" step="any" value="${it.disc}"></div></div>
+ <div class="tot"><span>${t("itot")}</span><b class="it">₹0</b></div><button onclick="S.items.splice(${i},1);itemsRender()">${t("remove")}</button></div>`}
+function bill(){if(!S.items.length)S.items=[newItem()];
+ return `<h1>${t("bill")}</h1><div class="card"><h2>${t("cust")}</h2><label>${t("name")}</label><input id="cn" value="${esc(S.cust.name)}" autocomplete="off">
+ <label>${t("mob")}</label><input id="cm" type="tel" inputmode="numeric" maxlength="10" value="${esc(S.cust.mob)}"></div>
+ <div class="card"><h2>${t("items")}</h2><div id="items"></div><button onclick="addItem()">${t("add")}</button></div>
+ <div class="card" id="tt"></div><div class="err" id="er">${S.err}</div><button class="pri" onclick="toPrev()">${t("prev")}</button>`}
+function itemsRender(){$("#items").innerHTML=S.items.map(itemHTML).join("");upd()}
+function upd(){if(!$("#items"))return;if(!$("#items").children.length)$("#items").innerHTML=S.items.map(itemHTML).join("");
+ document.querySelectorAll(".item").forEach((e,i)=>{const it=S.items[i];e.querySelector(".it").textContent=inr(calc(it).total);const n=e.querySelector(".rn");if(n)n.textContent=(+it.rate!==+rateFor(it.metal,it.purity))?"✎ "+t("manual"):""});
+ const T=totals();$("#tt").innerHTML=`<div class="tot"><span>${t("sub")}</span><span>${inr(T.v)}</span></div><div class="tot"><span>${t("mkt")}</span><span>${inr(T.m)}</span></div>
+ <div class="tot"><span>${t("dsc")}</span><span>− ${inr(T.d)}</span></div><div class="tot"><span>${t("gst")} (${S.shop.gst}%)</span><span>${inr(T.g)}</span></div><div class="tot grand"><span>${t("grand")}</span><span>${inr(T.grand)}</span></div>`}
+document.addEventListener("input",e=>{
+ if(e.target.id==="cn")S.cust.name=e.target.value;
+ if(e.target.id==="cm")S.cust.mob=e.target.value.replace(/\D/g,"");
+ if(e.target.id==="hs"){S.hq=e.target.value;renderHistList();return}
+ if(e.target.id==="hf"){S.hfrom=e.target.value;renderHistList();return}
+ if(e.target.id==="ht"){S.hto=e.target.value;renderHistList();return}
+ const f=e.target.dataset.f,box=e.target.closest(".item");if(f&&box&&!["metal","purity","unit"].includes(f)){S.items[+box.dataset.i][f]=e.target.value;upd()}});
+document.addEventListener("change",e=>{const f=e.target.dataset.f,box=e.target.closest(".item");if(!f||!box)return;const it=S.items[+box.dataset.i];it[f]=e.target.value;
+ if(f==="metal"){it.purity=it.metal==="gold"?"22K":"";it.rate=rateFor(it.metal,it.purity)}if(f==="purity")it.rate=rateFor(it.metal,it.purity);
+ if(["metal","purity"].includes(f))box.outerHTML=itemHTML(it,+box.dataset.i);upd()});
+function toPrev(){const bad=i=>!i.name.trim()||!(+i.w>0)||!(+i.rate>0)||+i.mk<0||+i.disc<0;
+ if(!S.cust.name.trim())S.err=t("eName");else if(!/^[6-9]\d{9}$/.test(S.cust.mob))S.err=t("eMob");else if(S.items.some(bad)){const k=S.items.findIndex(bad);S.items.forEach((x,j)=>x.open=j===k);S.err=t("eItem");itemsRender()}else{S.err="";S.prevFrom="bill";return go("prev")}
+ $("#er").textContent=S.err}
+function snap(){const T=totals(),d=new Date();return{no:nextNo(),iso:d.toISOString(),date:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),cust:{...S.cust},items:S.items.map(({open,...i})=>({...i})),shop:{...S.shop},v:T.v,m:T.m,d:T.d,g:T.g,t:T.grand,_synced:false}}
+const msg=b=>S.lang==="hi"?`${b.shop.name} से खरीदारी के लिए धन्यवाद।\n\nबिल नं.: ${b.no}\nकुल राशि: ${inr(b.t)}\n\nआपका बिल संलग्न है।`:`Thank you for shopping at ${b.shop.name}.\n\nBill No: ${b.no}\nTotal Amount: ${inr(b.t)}\n\nPlease find your bill attached.`;
+const smsTxt=b=>S.lang==="hi"?`${b.shop.name}\nबिल नं.: ${b.no}\nकुल राशि: ${inr(b.t)}\nधन्यवाद!`:`${b.shop.name}\nBill No: ${b.no}\nTotal: ${inr(b.t)}\nThank you for shopping with us!`;
+async function mkPdf(){const cv=await html2canvas($(".bill"),{scale:2,backgroundColor:"#ffffff"}),pdf=new window.jspdf.jsPDF("p","mm","a4"),W=190,H=277,h=cv.height*W/cv.width,img=cv.toDataURL("image/jpeg",0.92);let y=10,left=h;pdf.addImage(img,"JPEG",10,y,W,h);left-=H;while(left>0){pdf.addPage();y-=H;pdf.addImage(img,"JPEG",10,y,W,h);left-=H}return pdf.output("blob")}
+async function dl(n,blob){if(window.claude){const d=await claude.use("downloads");if(d){await d.save({filename:n,data:blob});return}}
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+async function share(k){const b=S.cur,m=$("#sm");if(!b)return;m.textContent="";
+ try{if(k==="sms"){open("sms:+91"+b.cust.mob+"?body="+encodeURIComponent(smsTxt(b)),"_blank");return}
+ if(k==="print"){print();return}
+ m.textContent=t("wait");const blob=await mkPdf(),name=b.no+".pdf";
+ if(k==="pdf"){await dl(name,blob);m.textContent="";return}
+ const file=new File([blob],name,{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg(b)});m.textContent="";return}
+ if(k==="wa"){open("https://wa.me/91"+b.cust.mob+"?text="+encodeURIComponent(msg(b)),"_blank");await dl(name,blob);m.textContent=t("attach");return}
+ await dl(name,blob);m.textContent=""}catch(e){m.textContent=(e&&(e.name==="AbortError"||e.code==="declined"))?"":t("shareErr")}}
+const shareCard=()=>`<div class="card" style="margin-top:12px"><h2>${t("share")}</h2><p class="mu" style="margin:0 0 8px">+91 ${esc(S.cur.cust.mob)}</p>
+ <div class="row"><button class="pri" onclick="share('wa')">💬 ${t("wa")}</button><button class="pri" onclick="share('sms')">✉️ ${t("sms")}</button></div>
+ <div class="row" style="margin-top:10px"><button onclick="share('pdf')">📄 ${t("pdf")}</button><button onclick="share('print')">🖨️ ${t("print")}</button><button onclick="share('other')">↗️ ${t("other")}</button></div>
+ <p class="mu" id="sm" aria-live="polite"></p></div>`;
+function gen(){const b=snap();S.bills.unshift(b);if(!sv("vj_bills",S.bills)){S.bills.shift();showToast(t("eSave"));return}S.cur=b;S.prevFrom="bill";S.items=[];S.cust={name:"",mob:""};render();scrollTo(0,0);pushBillBg(b)}
+function prev(){const B=S.cur||snap(),T={v:B.v,m:B.m,d:B.d,g:B.g,grand:B.t},sh=B.shop,today=B.date;
+ const rows=B.items.map(i=>{const c=calc(i);return `<tr><td>${esc(i.name)}</td><td>${t(i.metal)}</td><td>${i.purity||"—"}</td><td>${i.w}${i.unit}</td><td>${inr(i.rate)}/${i.metal==="gold"?"10g":"kg"}</td><td>${inr(c.mk)}<br><small>${inr(+i.mk||0)}/g</small></td><td class="r">${inr(c.total)}</td></tr>`}).join("");
+ let topBar=`<button onclick="go('bill')">${t("back")}</button>`;
+ if(S.cur){topBar=S.prevFrom==="bill"?`<div class="tot"><b style="color:var(--ok)">✓ ${t("saved")}</b><button onclick="go('dash')">${t("done")}</button></div>`:`<div class="tot"><button onclick="go('${S.prevFrom}')">${t("back")}</button><button class="danger-out" onclick="askDel('${esc(B.no)}')">🗑️ ${t("del")}</button></div>`}
+ return `${topBar}<div class="bill" style="margin-top:12px"><div style="text-align:center">💎</div><h1>${esc(sh.name)}</h1>
+ <p style="text-align:center;font-size:13px;margin:4px 0">${esc(sh.addr)}<br>${t("phone")}: ${esc(sh.phone)}${sh.gstin?` · ${t("gstin")}: ${esc(sh.gstin)}`:""}</p><hr>
+ <div class="row" style="font-size:13px"><div>${t("billno")}: <b>${esc(B.no)}</b><br>${t("date")}: ${esc(today)}</div><div>${t("cust")}: <b>${esc(B.cust.name)}</b><br>${t("mob")}: ${esc(B.cust.mob)}</div></div>
+ <div class="scroll"><table><tr><th>${t("item")}</th><th>${t("metal")}</th><th>${t("purity")}</th><th>${t("wtl")}</th><th>${t("rate")}</th><th>${t("mk")}</th><th class="r">${t("amt")}</th></tr>${rows}</table></div>
+ <div class="tot"><span>${t("sub")}</span><span>${inr(T.v)}</span></div><div class="tot"><span>${t("mkt")}</span><span>${inr(T.m)}</span></div><div class="tot"><span>${t("dsc")}</span><span>− ${inr(T.d)}</span></div>
+ <div class="tot"><span>${t("gst")} (${sh.gst}%)</span><span>${inr(T.g)}</span></div><div class="tot grand"><span>${t("grand")}</span><span>${inr(T.grand)}</span></div>
+ <p style="text-align:center;font-size:13px;margin-top:16px">${esc(t("thanks"))}</p></div>${S.cur?shareCard():`<button class="pri" style="margin-top:12px" onclick="gen()">${t("gen")}</button>`}`}
+function hist(){const hasF=S.hq||S.hd!=="all"||S.hfrom||S.hto;
+ return `<div class="tot"><h1>${t("hist")}</h1>${S.sync.url?`<button class="sm-btn" onclick="syncNow(false)">${S.syncBusy?"⏳":"🔄"} ${t("syncNow")}</button>`:""}</div>
+ <div class="card" style="margin-top:12px">
+ <input id="hs" type="search" placeholder="${t("search")}" value="${esc(S.hq)}">
+ <div class="seg" style="margin-top:10px">
+  <button class="${S.hd==="all"?"on":""}" onclick="setDateFilter('all')">${t("all")}</button>
+  <button class="${S.hd==="today"?"on":""}" onclick="setDateFilter('today')">${t("fToday")}</button>
+  <button class="${S.hd==="month"?"on":""}" onclick="setDateFilter('month')">${t("fMonth")}</button>
+  <button class="${S.hd==="custom"?"on":""}" onclick="setDateFilter('custom')">${t("fCustom")}</button>
+ </div>
+ ${S.hd==="custom"?`<div class="row" style="margin-top:6px"><div><label>${t("from")}</label><input id="hf" type="date" value="${esc(S.hfrom)}"></div><div><label>${t("to")}</label><input id="ht" type="date" value="${esc(S.hto)}"></div></div>`:""}
+ ${hasF?`<div style="margin-top:8px"><button class="sm-btn" onclick="clearHistFilters()">✕ ${t("clear")}</button></div>`:""}
+ <div class="hsum" id="hsum"></div>
+ <div id="hlist"></div>
+ ${S.bills.length?`<p class="hint" style="margin:10px 0 0">${t("tapHint")}</p>`:""}</div>`}
+function set(){const r=S.rates,sh=S.shop,ls=S.sync.last?new Date(S.sync.last).toLocaleString(S.lang==="hi"?"hi-IN":"en-IN",{dateStyle:"medium",timeStyle:"short"}):"";
+ return `<h1>${t("set")}</h1><div class="card"><h2>${t("lang")}</h2><div class="seg"><button class="${S.lang==="en"?"on":""}" onclick="S.lang='en';sv('vj_lang','en');render()">English</button><button class="${S.lang==="hi"?"on":""}" onclick="S.lang='hi';sv('vj_lang','hi');render()">हिन्दी</button></div>
+ <h2 style="margin-top:16px">${t("theme")}</h2><div class="seg"><button class="${S.theme==="light"?"on":""}" onclick="S.theme='light';sv('vj_theme','light');render()">☀️ ${t("light")}</button><button class="${S.theme==="dark"?"on":""}" onclick="S.theme='dark';sv('vj_theme','dark');render()">🌙 ${t("dark")}</button></div></div>
+ <div class="card" id="cc"><div class="tot"><h2>☁️ ${t("cloud")}</h2>${syncBadge()}</div>
+ <p class="hint" style="margin-top:0">${t("cloudConnected")}</p>
+ ${ls?`<p class="hint">${t("lastSync")}: ${ls}</p>`:""}
+ <button class="pri" style="min-height:48px;font-size:16px" onclick="syncNow(false)">🔄 ${t("syncNow")}</button></div>
+ <div class="card"><h2>💾 ${t("backup")}</h2>
+ <div class="row"><button onclick="downloadBackup()">⬇️ ${t("dlJson")}</button><button onclick="$('#rf').click()">⬆️ ${t("restJson")}</button><button onclick="exportCsv()">📊 ${t("dlCsv")}</button></div>
+ <input id="rf" type="file" accept=".json,application/json" style="display:none" onchange="handleRestoreFile(this)"></div>
+ <div class="card" id="rc"><h2>${t("rates")}</h2>
+ ${["24","22","20","18"].map(k=>`<label>${t("gold")} ${k}K — ₹ / 10g</label><input id="r${k}" type="number" inputmode="decimal" value="${r["g"+k]}">`).join("")}
+ <label>${t("silver")} — ₹ / kg</label><input id="rs" type="number" inputmode="decimal" value="${r.silver}"><p class="hint">${t("ph")}</p><button class="pri" onclick="saveRates()">${t("save")}</button></div>
+ <div class="card"><h2>${t("shop")}</h2><label>${t("name")}</label><input id="sn" value="${esc(sh.name)}"><label>${t("addr")}</label><input id="sa" value="${esc(sh.addr)}">
+ <label>${t("phone")}</label><input id="sp" value="${esc(sh.phone)}"><label>${t("gstin")}</label><input id="sg" value="${esc(sh.gstin)}"><label>${t("gstr")}</label><input id="sr" type="number" step="any" value="${sh.gst}">
+ <p></p><button onclick="saveShop()">${t("save")}</button></div>
+ <div class="card"><h2>${t("rhist")}</h2>${S.rh.length?S.rh.map(r=>`<div class="list"><span class="mu">${new Date(r.at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</span><span>22K ${inr(r.g22)} · ${t("silver")} ${inr(r.silver)}</span></div>`).join(""):`<p class="mu">—</p>`}</div>`}
+function saveRates(){const g=id=>Math.max(0,+$(id).value||0);S.rates={g24:g("#r24"),g22:g("#r22"),g20:g("#r20"),g18:g("#r18"),silver:g("#rs"),at:new Date().toISOString()};sv("vj_rates",S.rates);S.rh.unshift({...S.rates});S.rh=S.rh.slice(0,30);sv("vj_rh",S.rh);pushRatesBg(S.rates);go("dash")}
+function saveShop(){S.shop={name:$("#sn").value.trim()||"Vanshika Jewellers",addr:$("#sa").value,phone:$("#sp").value,gstin:$("#sg").value,gst:Math.max(0,+$("#sr").value||0)};sv("vj_shop",S.shop);go("dash")}
+window.addEventListener("online",()=>{if(S.sync.url&&pendingCount()>0)syncNow(true)});
+render();
+if(S.sync.url)syncNow(true);
+</script></body></html>
