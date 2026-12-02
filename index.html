@@ -50,6 +50,8 @@ nav button.on{color:var(--ac)}nav span{font-size:20px}
 .pill.ok{color:var(--ok);border-color:var(--ok);background:transparent}
 .pill.warn{color:var(--ac);border-color:var(--ac)}
 .install-bar{background:var(--ac2);border:1px solid var(--ac);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lock-wrap{max-width:380px;margin:10vh auto 0;text-align:center}
+.pin-in{font-size:28px;letter-spacing:10px;text-align:center;font-weight:700;padding:12px}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
 .modal h2{margin:0 0 8px}.modal p{margin:0 0 14px;color:var(--mu)}
@@ -61,8 +63,8 @@ nav button.on{color:var(--ac)}nav span{font-size:20px}
 <nav id="nav"></nav>
 <script>
 const DEFAULT_CLOUD_URL="https://script.google.com/macros/s/AKfycbwiIPiSO5tcqF2W5X-L3VIhd1XFzv2Pjon2stBUJ2Szw3CHsthTwRAGwY7CkxEkww/exec";
-const L={en:{dash:"Home",bill:"New Bill",hist:"History",set:"Settings",today:"Today’s Rates",gold:"Gold",silver:"Silver",upd:"Last updated",create:"Create New Bill",recent:"Recent Bills",rates:"Update Rates",save:"Save",cust:"Customer",name:"Customer name",mob:"Mobile number",items:"Items",add:"+ Add Item",iname:"Item name (e.g. Ring)",metal:"Metal",purity:"Purity",wt:"Weight",unit:"Unit",gram:"Gram (g)",mg:"Milligram (mg)",rate:"Rate",mk:"Making Charges",disc:"Discount (₹)",itot:"Item total",sub:"Metal value",mkt:"Total making",dsc:"Discount",gst:"GST",grand:"Grand Total",prev:"Preview Bill",remove:"Remove",lang:"Language",theme:"Theme",light:"Light",dark:"Dark",shop:"Shop information",addr:"Address",phone:"Phone",gstin:"GSTIN",gstr:"GST %",thanks:"Thank you for shopping at Vanshika Jewellers. Visit again!",back:"← Back",search:"Search by bill no, name or mobile",eName:"Enter customer name",eMob:"Enter a valid 10-digit mobile number",eItem:"Each item needs name, weight and rate (no negative values)",billno:"Bill No",date:"Date",item:"Item",amt:"Amount",wtl:"Weight",perg:"per gram",none:"No bills yet",gen:"Generate Bill",share:"Share Bill",wa:"WhatsApp",sms:"SMS",pdf:"Download PDF",print:"Print",other:"Other apps",wait:"Preparing PDF…",attach:"PDF saved. Attach it in the WhatsApp chat.",shareErr:"Could not share. Try the PDF button.",done:"Done",eSave:"Could not save the bill. Storage may be full.",saved:"Bill saved",rhist:"Rate History",manual:"Manual rate",gr:"Gold Rate",sr:"Silver Rate",ph:"Rates are saved in this browser. Old bills keep their original rates.",all:"All",fToday:"Today",fMonth:"This Month",fCustom:"Date Range",from:"From",to:"To",clear:"Clear",noMatch:"No bills match your search.",billsCnt:"bills",billCnt:"bill",del:"Delete",delTitle:"Delete Bill?",delMsg:"Permanently delete this bill? This cannot be undone.",cancel:"Cancel",deleted:"Bill deleted",view:"View",tapHint:"Tap any bill to view, reprint, download PDF or re-share.",cloud:"Cloud Sync",cloudConnected:"Connected & locked to shop Google Sheet. Bills save locally first and sync automatically.",syncNow:"Sync Now",syncing:"Syncing…",synced:"Synced",syncFail:"Saved locally. Cloud sync failed — check internet.",localOnly:"Local only",pending:"pending sync",backup:"Backup, Restore & Export",dlJson:"Download Backup (.json)",restJson:"Restore Backup",dlCsv:"Export Excel CSV",restTitle:"Restore Backup?",restMsg:"This will merge backed-up bills with your current device and update rates/shop settings.",restOk:"Backup restored",restBad:"Invalid backup file.",csvEmpty:"No bills to export yet.",close:"Close",lastSync:"Last synced",installTitle:"Install Vanshika Bills App",installBtn:"Install"},
-hi:{dash:"होम",bill:"नया बिल",hist:"पुराने बिल",set:"सेटिंग्स",today:"आज के भाव",gold:"सोना",silver:"चांदी",upd:"अंतिम अपडेट",create:"नया बिल बनाएं",recent:"हाल के बिल",rates:"भाव बदलें",save:"सेव करें",cust:"ग्राहक",name:"ग्राहक का नाम",mob:"मोबाइल नंबर",items:"आइटम",add:"+ आइटम जोड़ें",iname:"आइटम का नाम (जैसे अंगूठी)",metal:"धातु",purity:"शुद्धता",wt:"वज़न",unit:"इकाई",gram:"ग्राम (g)",mg:"मिलीग्राम (mg)",rate:"भाव",mk:"मेकिंग चार्ज",disc:"छूट (₹)",itot:"आइटम का योग",sub:"धातु का मूल्य",mkt:"कुल मेकिंग",dsc:"छूट",gst:"जीएसटी",grand:"कुल राशि",prev:"बिल देखें",remove:"हटाएं",lang:"भाषा",theme:"थीम",light:"लाइट",dark:"डार्क",shop:"दुकान की जानकारी",addr:"पता",phone:"फ़ोन",gstin:"जीएसटीआईएन",gstr:"जीएसटी %",thanks:"वंशिका ज्वैलर्स से खरीदारी के लिए धन्यवाद। फिर पधारें!",back:"← वापस",search:"बिल नंबर, नाम या मोबाइल से खोजें",eName:"ग्राहक का नाम लिखें",eMob:"सही 10 अंकों का मोबाइल नंबर लिखें",eItem:"हर आइटम में नाम, वज़न और भाव ज़रूरी है (ऋणात्मक नहीं)",billno:"बिल नं.",date:"तारीख",item:"आइटम",amt:"राशि",wtl:"वज़न",perg:"प्रति ग्राम",none:"अभी कोई बिल नहीं",gen:"बिल बनाएं",share:"बिल भेजें",wa:"व्हाट्सऐप",sms:"एसएमएस",pdf:"PDF डाउनलोड",print:"प्रिंट",other:"अन्य ऐप",wait:"PDF बन रहा है…",attach:"PDF सेव हो गया — व्हाट्सऐप चैट में अटैच करें।",shareErr:"भेजा नहीं जा सका। PDF बटन आज़माएं।",done:"हो गया",eSave:"बिल सेव नहीं हो सका। स्टोरेज भरा हो सकता है।",saved:"बिल सेव हो गया",rhist:"भाव का इतिहास",manual:"हाथ से बदला भाव",gr:"सोने का भाव",sr:"चांदी का भाव",ph:"भाव इसी ब्राउज़र में सेव होते हैं। पुराने बिल में पुराना भाव ही रहता है।",all:"सभी",fToday:"आज",fMonth:"इस महीने",fCustom:"तारीख चुनें",from:"कब से",to:"कब तक",clear:"हटाएं",noMatch:"कोई मिलता-जुलता बिल नहीं मिला।",billsCnt:"बिल",billCnt:"बिल",del:"हटाएं",delTitle:"बिल हटाएं?",delMsg:"क्या आप यह बिल हमेशा के लिए हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।",cancel:"रद्द करें",deleted:"बिल हटा दिया गया",view:"देखें",tapHint:"किसी भी बिल पर टैप करके उसे देखें, प्रिंट करें, PDF डाउनलोड करें या दोबारा भेजें।",cloud:"ऑनलाइन क्लाउड सिंक",cloudConnected:"दुकान की Google Sheet से सुरक्षित रूप से जुड़ा हुआ है। बिल पहले फ़ोन में सेव होते हैं और अपने-आप ऑनलाइन सिंक हो जाते हैं।",syncNow:"अभी सिंक करें",syncing:"सिंक हो रहा है…",synced:"सिंक हो गया",syncFail:"फ़ोन में सेव है। ऑनलाइन सिंक नहीं हुआ — इंटरनेट जांचें।",localOnly:"केवल फ़ोन में",pending:"सिंक बाकी",backup:"बैकअप, रीस्टोर व एक्सपोर्ट",dlJson:"बैकअप डाउनलोड (.json)",restJson:"बैकअप रीस्टोर करें",dlCsv:"Excel CSV डाउनलोड",restTitle:"बैकअप रीस्टोर करें?",restMsg:"बैकअप के बिल आपके फ़ोन के बिलों में जुड़ जाएंगे और भाव/दुकान की जानकारी अपडेट हो जाएगी।",restOk:"बैकअप रीस्टोर हो गया",restBad:"बैकअप फ़ाइल सही नहीं है।",csvEmpty:"एक्सपोर्ट करने के लिए अभी कोई बिल नहीं है।",close:"बंद करें",lastSync:"अंतिम सिंक",installTitle:"फ़ोन में ऐप इंस्टॉल करें",installBtn:"इंस्टॉल"}};
+const L={en:{dash:"Home",bill:"New Bill",hist:"History",set:"Settings",today:"Today’s Rates",gold:"Gold",silver:"Silver",upd:"Last updated",create:"Create New Bill",recent:"Recent Bills",rates:"Update Rates",save:"Save",cust:"Customer",name:"Customer name",mob:"Mobile number",items:"Items",add:"+ Add Item",iname:"Item name (e.g. Ring)",metal:"Metal",purity:"Purity",wt:"Weight",unit:"Unit",gram:"Gram (g)",mg:"Milligram (mg)",rate:"Rate",mk:"Making Charges",disc:"Discount (₹)",itot:"Item total",sub:"Metal value",mkt:"Total making",dsc:"Discount",gst:"GST",grand:"Grand Total",prev:"Preview Bill",remove:"Remove",lang:"Language",theme:"Theme",light:"Light",dark:"Dark",shop:"Shop information",addr:"Address",phone:"Phone",gstin:"GSTIN",gstr:"GST %",thanks:"Thank you for shopping at Vanshika Jewellers. Visit again!",back:"← Back",search:"Search by bill no, name or mobile",eName:"Enter customer name",eMob:"Enter a valid 10-digit mobile number",eItem:"Each item needs name, weight and rate (no negative values)",billno:"Bill No",date:"Date",item:"Item",amt:"Amount",wtl:"Weight",perg:"per gram",none:"No bills yet",gen:"Generate Bill",share:"Share Bill",wa:"WhatsApp",sms:"SMS",pdf:"Download PDF",print:"Print",other:"Other apps",wait:"Preparing PDF…",attach:"PDF saved. Attach it in the WhatsApp chat.",shareErr:"Could not share. Try the PDF button.",done:"Done",eSave:"Could not save the bill. Storage may be full.",saved:"Bill saved",rhist:"Rate History",manual:"Manual rate",gr:"Gold Rate",sr:"Silver Rate",ph:"Rates are saved in this browser. Old bills keep their original rates.",all:"All",fToday:"Today",fMonth:"This Month",fCustom:"Date Range",from:"From",to:"To",clear:"Clear",noMatch:"No bills match your search.",billsCnt:"bills",billCnt:"bill",del:"Delete",delTitle:"Delete Bill?",delMsg:"Remove this bill from device? A backup copy stays safely archived in Deleted_Bills on Google Sheets.",cancel:"Cancel",deleted:"Bill removed",view:"View",tapHint:"Tap any bill to view, reprint, download PDF or re-share.",cloud:"Cloud Sync & Security",cloudConnected:"PIN-protected & synced to shop Google Sheet. Deleted bills stay archived in Deleted_Bills.",syncNow:"Sync Now",syncing:"Syncing…",synced:"Synced",syncFail:"Saved locally. Cloud sync failed — check internet.",localOnly:"Local only",pending:"pending sync",backup:"Backup, Restore & Export",dlJson:"Download Backup (.json)",restJson:"Restore Backup",dlCsv:"Export Excel CSV",restTitle:"Restore Backup?",restMsg:"This will merge backed-up bills with your current device and update rates/shop settings.",restOk:"Backup restored",restBad:"Invalid backup file.",csvEmpty:"No bills to export yet.",close:"Close",lastSync:"Last synced",installTitle:"Install Vanshika Bills App",installBtn:"Install",lockTitle:"Enter Shop PIN",lockHint:"Enter your 4-digit PIN to unlock billing and sync with Google Sheets.",unlock:"Unlock",checking:"Verifying…",badPin:"Incorrect PIN. Please try again.",pinNetErr:"Could not verify PIN. Check internet connection.",lockApp:"Lock App"},
+hi:{dash:"होम",bill:"नया बिल",hist:"पुराने बिल",set:"सेटिंग्स",today:"आज के भाव",gold:"सोना",silver:"चांदी",upd:"अंतिम अपडेट",create:"नया बिल बनाएं",recent:"हाल के बिल",rates:"भाव बदलें",save:"सेव करें",cust:"ग्राहक",name:"ग्राहक का नाम",mob:"मोबाइल नंबर",items:"आइटम",add:"+ आइटम जोड़ें",iname:"आइटम का नाम (जैसे अंगूठी)",metal:"धातु",purity:"शुद्धता",wt:"वज़न",unit:"इकाई",gram:"ग्राम (g)",mg:"मिलीग्राम (mg)",rate:"भाव",mk:"मेकिंग चार्ज",disc:"छूट (₹)",itot:"आइटम का योग",sub:"धातु का मूल्य",mkt:"कुल मेकिंग",dsc:"छूट",gst:"जीएसटी",grand:"कुल राशि",prev:"बिल देखें",remove:"हटाएं",lang:"भाषा",theme:"थीम",light:"लाइट",dark:"डार्क",shop:"दुकान की जानकारी",addr:"पता",phone:"फ़ोन",gstin:"जीएसटीआईएन",gstr:"जीएसटी %",thanks:"वंशिका ज्वैलर्स से खरीदारी के लिए धन्यवाद। फिर पधारें!",back:"← वापस",search:"बिल नंबर, नाम या मोबाइल से खोजें",eName:"ग्राहक का नाम लिखें",eMob:"सही 10 अंकों का मोबाइल नंबर लिखें",eItem:"हर आइटम में नाम, वज़न और भाव ज़रूरी है (ऋणात्मक नहीं)",billno:"बिल नं.",date:"तारीख",item:"आइटम",amt:"राशि",wtl:"वज़न",perg:"प्रति ग्राम",none:"अभी कोई बिल नहीं",gen:"बिल बनाएं",share:"बिल भेजें",wa:"व्हाट्सऐप",sms:"एसएमएस",pdf:"PDF डाउनलोड",print:"प्रिंट",other:"अन्य ऐप",wait:"PDF बन रहा है…",attach:"PDF सेव हो गया — व्हाट्सऐप चैट में अटैच करें।",shareErr:"भेजा नहीं जा सका। PDF बटन आज़माएं।",done:"हो गया",eSave:"बिल सेव नहीं हो सका। स्टोरेज भरा हो सकता है।",saved:"बिल सेव हो गया",rhist:"भाव का इतिहास",manual:"हाथ से बदला भाव",gr:"सोने का भाव",sr:"चांदी का भाव",ph:"भाव इसी ब्राउज़र में सेव होते हैं। पुराने बिल में पुराना भाव ही रहता है।",all:"सभी",fToday:"आज",fMonth:"इस महीने",fCustom:"तारीख चुनें",from:"कब से",to:"कब तक",clear:"हटाएं",noMatch:"कोई मिलता-जुलता बिल नहीं मिला।",billsCnt:"बिल",billCnt:"बिल",del:"हटाएं",delTitle:"बिल हटाएं?",delMsg:"यह बिल फ़ोन से हट जाएगा, लेकिन इसकी एक कॉपी Google Sheet के Deleted_Bills टैब में सुरक्षित रहेगी।",cancel:"रद्द करें",deleted:"बिल हटा दिया गया",view:"देखें",tapHint:"किसी भी बिल पर टैप करके उसे देखें, प्रिंट करें, PDF डाउनलोड करें या दोबारा भेजें।",cloud:"ऑनलाइन सिंक व सुरक्षा",cloudConnected:"PIN से सुरक्षित और दुकान की Google Sheet से जुड़ा है। हटाए गए बिल Deleted_Bills टैब में सेव रहते हैं।",syncNow:"अभी सिंक करें",syncing:"सिंक हो रहा है…",synced:"सिंक हो गया",syncFail:"फ़ोन में सेव है। ऑनलाइन सिंक नहीं हुआ — इंटरनेट जांचें।",localOnly:"केवल फ़ोन में",pending:"सिंक बाकी",backup:"बैकअप, रीस्टोर व एक्सपोर्ट",dlJson:"बैकअप डाउनलोड (.json)",restJson:"बैकअप रीस्टोर करें",dlCsv:"Excel CSV डाउनलोड",restTitle:"बैकअप रीस्टोर करें?",restMsg:"बैकअप के बिल आपके फ़ोन के बिलों में जुड़ जाएंगे और भाव/दुकान की जानकारी अपडेट हो जाएगी।",restOk:"बैकअप रीस्टोर हो गया",restBad:"बैकअप फ़ाइल सही नहीं है।",csvEmpty:"एक्सपोर्ट करने के लिए अभी कोई बिल नहीं है।",close:"बंद करें",lastSync:"अंतिम सिंक",installTitle:"फ़ोन में ऐप इंस्टॉल करें",installBtn:"इंस्टॉल",lockTitle:"दुकान का PIN डालें",lockHint:"बिलिंग खोलने और Google Sheet से सिंक करने के लिए 4 अंकों का PIN डालें।",unlock:"अनलॉक करें",checking:"जांच हो रही है…",badPin:"गलत PIN है। कृपया फिर से कोशिश करें।",pinNetErr:"PIN की जांच नहीं हो सकी। इंटरनेट कनेक्शन जांचें।",lockApp:"ऐप लॉक करें"}};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const savedSync=ld("vj_sync",{url:DEFAULT_CLOUD_URL,last:"",delQueue:[]});
@@ -72,7 +74,8 @@ const S={lang:ld("vj_lang","en"),theme:ld("vj_theme",null),view:"dash",
  shop:ld("vj_shop",{name:"Vanshika Jewellers",addr:"Main Bazaar, Ropar, Punjab",phone:"98765 43210",gstin:"",gst:3}),
  cust:{name:"",mob:""},items:[],err:"",rh:ld("vj_rh",[]),bills:ld("vj_bills",[]),cur:null,
  prevFrom:"bill",hq:"",hd:"all",hfrom:"",hto:"",delTarget:null,
- sync:savedSync,syncBusy:false,modalType:"",restoreData:null,installEvt:null};
+ sync:savedSync,syncBusy:false,modalType:"",restoreData:null,installEvt:null,
+ pin:ld("vj_pin",""),pinBusy:false,pinErr:""};
 let toastTimer=null;
 function showToast(msg){const el=$("#toast");if(!el)return;el.innerHTML=msg?`<div class="toast">${esc(msg)}</div>`:"";clearTimeout(toastTimer);if(msg)toastTimer=setTimeout(()=>{if($("#toast"))$("#toast").innerHTML=""},3200)}
 function localYMD(d){const dt=new Date(d);if(isNaN(dt))return"";return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")}
@@ -93,41 +96,60 @@ function go(v){if(v!=="prev"){S.cur=null;S.prevFrom="bill"}S.view=v;S.err="";ren
 function openBill(no,from){const b=S.bills.find(x=>x.no===no);if(!b)return;S.cur=b;S.prevFrom=from||"hist";S.view="prev";S.err="";render();scrollTo(0,0)}
 function pendingCount(){return S.bills.filter(b=>b._synced===false).length+(S.sync.delQueue?S.sync.delQueue.length:0)}
 async function triggerInstall(){if(!S.installEvt)return;S.installEvt.prompt();await S.installEvt.userChoice;S.installEvt=null;render()}
-async function cloudPost(payload){if(!S.sync.url)return false;
- const res=await fetch(S.sync.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
- if(!res.ok)throw new Error("HTTP "+res.status);const j=await res.json();return !!(j&&j.ok)}
-async function syncNow(silent){if(!S.sync.url||S.syncBusy)return;S.syncBusy=true;render();
+function lockApp(){S.pin="";sv("vj_pin","");S.pinErr="";render()}
+async function tryUnlock(e){if(e)e.preventDefault();if(S.pinBusy)return;
+ const inp=$("#pin"),val=(inp?inp.value:"").trim();
+ if(val.length<4){S.pinErr=t("badPin");render();return}
+ S.pinBusy=true;S.pinErr="";render();
+ try{
+  const res=await fetch(S.sync.url+"?pin="+encodeURIComponent(val)+"&t="+Date.now());
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  if(!data||!data.ok){S.pinErr=t("badPin");S.pinBusy=false;render();return}
+  S.pin=val;sv("vj_pin",val);
+  mergeCloudData(data);
+  S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);
+  S.pinBusy=false;S.pinErr="";render();
+  if(pendingCount()>0)syncNow(true);
+ }catch(err){S.pinErr=t("pinNetErr");S.pinBusy=false;render()}}
+function mergeCloudData(data){
+ if(data&&Array.isArray(data.bills)){
+  const map=new Map();
+  S.bills.forEach(b=>map.set(b.no,b));
+  data.bills.forEach(cb=>{if(cb&&cb.no&&!map.has(cb.no))map.set(cb.no,{...cb,_synced:true})});
+  S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
+  sv("vj_bills",S.bills);
+ }
+ if(data&&data.rates&&data.rates.at&&String(data.rates.at)>String(S.rates.at||"")){
+  S.rates=data.rates;sv("vj_rates",S.rates);
+ }}
+async function cloudPost(payload){if(!S.sync.url||!S.pin)return false;
+ const res=await fetch(S.sync.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,pin:S.pin})});
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ const j=await res.json();
+ if(j&&j.error==="INVALID_PIN"){lockApp();showToast(t("badPin"));return false}
+ return !!(j&&j.ok)}
+async function syncNow(silent){if(!S.sync.url||!S.pin||S.syncBusy)return;S.syncBusy=true;render();
  try{
   const unsynced=S.bills.filter(b=>b._synced===false).map(({_synced,...rest})=>rest);
   const dels=S.sync.delQueue||[];
   if(unsynced.length||dels.length){
-   await cloudPost({action:"syncBatch",bills:unsynced,deletes:dels});
-   S.bills.forEach(b=>{if(b._synced===false)b._synced=true});
-   S.sync.delQueue=[];
+   const ok=await cloudPost({action:"syncBatch",bills:unsynced,deletes:dels});
+   if(ok){S.bills.forEach(b=>{if(b._synced===false)b._synced=true});S.sync.delQueue=[]}
   }
-  const res=await fetch(S.sync.url+"?t="+Date.now());
+  const res=await fetch(S.sync.url+"?pin="+encodeURIComponent(S.pin)+"&t="+Date.now());
   if(!res.ok)throw new Error("HTTP "+res.status);
   const data=await res.json();
-  if(data&&Array.isArray(data.bills)){
-   const map=new Map();
-   S.bills.forEach(b=>map.set(b.no,b));
-   data.bills.forEach(cb=>{if(cb&&cb.no&&!map.has(cb.no))map.set(cb.no,{...cb,_synced:true})});
-   S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
-   sv("vj_bills",S.bills);
-  }
-  if(data&&data.rates&&data.rates.at&&String(data.rates.at)>String(S.rates.at||"")){
-   S.rates=data.rates;sv("vj_rates",S.rates);
-  }
-  S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);
-  if(!silent)showToast(t("synced"));
+  if(data&&data.error==="INVALID_PIN"){S.syncBusy=false;lockApp();showToast(t("badPin"));return}
+  if(data&&data.ok){mergeCloudData(data);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);if(!silent)showToast(t("synced"))}
  }catch(e){if(!silent)showToast(t("syncFail"))}
  S.syncBusy=false;render()}
-async function pushBillBg(b){if(!S.sync.url)return;
- try{const {_synced,...clean}=b;await cloudPost({action:"saveBill",bill:clean});b._synced=true;sv("vj_bills",S.bills);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}catch(e){}}
-async function pushDeleteBg(no){if(!S.sync.url)return;
- try{await cloudPost({action:"deleteBill",no});S.sync.delQueue=(S.sync.delQueue||[]).filter(x=>x!==no);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}catch(e){}}
-async function pushRatesBg(r){if(!S.sync.url)return;
- try{await cloudPost({action:"saveRates",rates:r});S.sync.last=new Date().toISOString();sv("vj_sync",S.sync)}catch(e){}}
+async function pushBillBg(b){if(!S.sync.url||!S.pin)return;
+ try{const {_synced,...clean}=b;const ok=await cloudPost({action:"saveBill",bill:clean});if(ok){b._synced=true;sv("vj_bills",S.bills);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}}catch(e){}}
+async function pushDeleteBg(no){if(!S.sync.url||!S.pin)return;
+ try{const ok=await cloudPost({action:"deleteBill",no});if(ok){S.sync.delQueue=(S.sync.delQueue||[]).filter(x=>x!==no);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}}catch(e){}}
+async function pushRatesBg(r){if(!S.sync.url||!S.pin)return;
+ try{const ok=await cloudPost({action:"saveRates",rates:r});if(ok){S.sync.last=new Date().toISOString();sv("vj_sync",S.sync)}}catch(e){}}
 function closeModal(){S.delTarget=null;S.modalType="";S.restoreData=null;renderModal()}
 function askDel(no,e){if(e)e.stopPropagation();S.delTarget=no;S.modalType="del";renderModal()}
 function confirmDel(){const no=S.delTarget;closeModal();if(!no)return;
@@ -193,7 +215,20 @@ function renderHistList(){const list=filterBills(),sum=list.reduce((s,b)=>s+(+b.
  if(hl)hl.innerHTML=bl(list,"hist",true)}
 function setDateFilter(mode){S.hd=mode;if(mode!=="custom"){S.hfrom="";S.hto=""}render()}
 function clearHistFilters(){S.hq="";S.hd="all";S.hfrom="";S.hto="";render()}
-function render(){applyTheme();const V={dash,bill,prev,hist,set}[S.view];$("#app").innerHTML=V();
+function lockScreen(){return `<div class="lock-wrap"><div class="card">
+ <div style="font-size:38px;margin-bottom:6px">🔒</div>
+ <h1>💎 ${esc(S.shop.name)}</h1>
+ <p class="mu" style="margin:6px 0 16px">${t("lockHint")}</p>
+ <form onsubmit="tryUnlock(event)">
+  <input id="pin" class="pin-in" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" ${S.pinBusy?"disabled":""}>
+  <div class="err">${esc(S.pinErr)}</div>
+  <button type="submit" class="pri" ${S.pinBusy?"disabled":""}>${S.pinBusy?t("checking"):t("unlock")}</button>
+ </form>
+ <div class="seg" style="margin-top:14px"><button class="${S.lang==="en"?"on":""}" onclick="S.lang='en';sv('vj_lang','en');render()">English</button><button class="${S.lang==="hi"?"on":""}" onclick="S.lang='hi';sv('vj_lang','hi');render()">हिन्दी</button></div>
+</div></div>`}
+function render(){applyTheme();
+ if(!S.pin){$("#app").innerHTML=lockScreen();$("#nav").innerHTML="";$("#modal").innerHTML="";const p=$("#pin");if(p&&!S.pinBusy)p.focus();return}
+ const V={dash,bill,prev,hist,set}[S.view];$("#app").innerHTML=V();
  const tabs=[["dash","🏠"],["bill","🧾"],["hist","🕘"],["set","⚙️"]];
  $("#nav").innerHTML=tabs.map(([k,i])=>`<button class="${S.view===k||(k==="bill"&&S.view==="prev"&&S.prevFrom==="bill")||(k==="hist"&&S.view==="prev"&&S.prevFrom==="hist")?"on":""}" onclick="go('${k}')"><span>${i}</span>${t(k)}</button>`).join("");
  if(S.view==="bill")upd();
@@ -292,10 +327,10 @@ function hist(){const hasF=S.hq||S.hd!=="all"||S.hfrom||S.hto;
 function set(){const r=S.rates,sh=S.shop,ls=S.sync.last?new Date(S.sync.last).toLocaleString(S.lang==="hi"?"hi-IN":"en-IN",{dateStyle:"medium",timeStyle:"short"}):"";
  return `<h1>${t("set")}</h1><div class="card"><h2>${t("lang")}</h2><div class="seg"><button class="${S.lang==="en"?"on":""}" onclick="S.lang='en';sv('vj_lang','en');render()">English</button><button class="${S.lang==="hi"?"on":""}" onclick="S.lang='hi';sv('vj_lang','hi');render()">हिन्दी</button></div>
  <h2 style="margin-top:16px">${t("theme")}</h2><div class="seg"><button class="${S.theme==="light"?"on":""}" onclick="S.theme='light';sv('vj_theme','light');render()">☀️ ${t("light")}</button><button class="${S.theme==="dark"?"on":""}" onclick="S.theme='dark';sv('vj_theme','dark');render()">🌙 ${t("dark")}</button></div></div>
- <div class="card" id="cc"><div class="tot"><h2>☁️ ${t("cloud")}</h2>${syncBadge()}</div>
+ <div class="card" id="cc"><div class="tot"><h2>🔒 ${t("cloud")}</h2>${syncBadge()}</div>
  <p class="hint" style="margin-top:0">${t("cloudConnected")}</p>
  ${ls?`<p class="hint">${t("lastSync")}: ${ls}</p>`:""}
- <button class="pri" style="min-height:48px;font-size:16px" onclick="syncNow(false)">🔄 ${t("syncNow")}</button></div>
+ <div class="row"><button class="pri" style="min-height:48px;font-size:16px" onclick="syncNow(false)">🔄 ${t("syncNow")}</button><button class="danger-out" onclick="lockApp()">🔒 ${t("lockApp")}</button></div></div>
  <div class="card"><h2>💾 ${t("backup")}</h2>
  <div class="row"><button onclick="downloadBackup()">⬇️ ${t("dlJson")}</button><button onclick="$('#rf').click()">⬆️ ${t("restJson")}</button><button onclick="exportCsv()">📊 ${t("dlCsv")}</button></div>
  <input id="rf" type="file" accept=".json,application/json" style="display:none" onchange="handleRestoreFile(this)"></div>
@@ -310,10 +345,10 @@ function saveRates(){const g=id=>Math.max(0,+$(id).value||0);S.rates={g24:g("#r2
 function saveShop(){S.shop={name:$("#sn").value.trim()||"Vanshika Jewellers",addr:$("#sa").value,phone:$("#sp").value,gstin:$("#sg").value,gst:Math.max(0,+$("#sr").value||0)};sv("vj_shop",S.shop);go("dash")}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();S.installEvt=e;render()});
 window.addEventListener("appinstalled",()=>{S.installEvt=null;render()});
-window.addEventListener("online",()=>{if(S.sync.url&&pendingCount()>0)syncNow(true)});
+window.addEventListener("online",()=>{if(S.sync.url&&S.pin&&pendingCount()>0)syncNow(true)});
 if("serviceWorker"in navigator&&location.protocol==="https:"&&!location.hostname.includes("googleusercontent")){
  navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 render();
-if(S.sync.url)syncNow(true);
+if(S.sync.url&&S.pin)syncNow(true);
 </script></body></html>
