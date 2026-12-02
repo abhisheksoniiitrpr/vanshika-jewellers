@@ -1,6 +1,7 @@
 {
   "name": "Vanshika Jewellers – Billing",
   "short_name": "Vanshika Bills",
+  "description": "Jewellery billing, live gold & silver rate conversion, PDF bills, and Google Sheets sync.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,9 +10,15 @@
   "theme_color": "#9a6b12",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%239a6b12'/%3E%3Cpolygon points='154,124 358,124 430,215 256,400 82,215' fill='%23faf7f2'/%3E%3C/svg%3E",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
