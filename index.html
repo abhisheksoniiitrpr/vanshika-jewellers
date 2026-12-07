@@ -373,7 +373,7 @@ function set(){const r=S.rates,sh=S.shop,ls=S.sync.last?new Date(S.sync.last).to
  <h2 style="margin-top:16px">${t("theme")}</h2><div class="seg"><button class="${S.theme==="light"?"on":""}" onclick="S.theme='light';sv('vj_theme','light');render()">☀️ ${t("light")}</button><button class="${S.theme==="dark"?"on":""}" onclick="S.theme='dark';sv('vj_theme','dark');render()">🌙 ${t("dark")}</button></div></div>
  <div class="card" id="cc"><div class="tot"><h2>🔒 ${t("cloud")}</h2>${syncBadge()}</div>
  <p class="hint" style="margin-top:0">${t("cloudConnected")}</p>
- ${ls?`<p class="hint">${t("lastSync")}: ${ls}</p>`:""}
+ ${ls?`<p class="hint">${t("lastSync")}: ${ls}</p>`:""}<p class="hint">App version: v7 (confirm popups)</p>
  <div class="row"><button class="pri" style="min-height:48px;font-size:16px" onclick="syncNow(false)">🔄 ${t("syncNow")}</button><button class="danger-out" onclick="lockApp()">🔒 ${t("lockApp")}</button></div></div>
  <div class="card"><h2>💾 ${t("backup")}</h2>
  <div class="row"><button onclick="downloadBackup()">⬇️ ${t("dlJson")}</button><button onclick="$('#rf').click()">⬆️ ${t("restJson")}</button><button onclick="exportCsv()">📊 ${t("dlCsv")}</button></div>
