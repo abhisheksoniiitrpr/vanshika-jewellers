@@ -1,4 +1,4 @@
-const CACHE_NAME = "vj-billing-v1";
+const CACHE_NAME = "vj-billing-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
