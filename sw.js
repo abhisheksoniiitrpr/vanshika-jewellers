@@ -1,4 +1,4 @@
-const CACHE_NAME = "vj-billing-v2";
+const CACHE_NAME = "vj-billing-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,7 +30,7 @@ self.addEventListener("fetch", (event) => {
 
   // Network-first for app shell so GitHub updates arrive automatically, with offline cache fallback
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res && res.status === 200 && (url.origin === self.location.origin || url.hostname.includes("cdnjs.cloudflare.com"))) {
           const copy = res.clone();
