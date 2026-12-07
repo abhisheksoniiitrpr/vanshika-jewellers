@@ -141,6 +141,7 @@ function mergeCloudData(data){
    const lids=new Set((lb.pay||[]).map(p=>p.id)),cids=new Set((cb.pay||[]).map(p=>p.id)),add=(cb.pay||[]).filter(p=>!lids.has(p.id)),extra=(lb.pay||[]).filter(p=>!cids.has(p.id));
    if(add.length){lb.pay=(lb.pay||[]).concat(add).sort((a,b)=>String(a.at).localeCompare(String(b.at)))}
    if(extra.length)lb._synced=false});
+  if(Array.isArray(data.deleted)){const dk=new Set(data.deleted);Array.from(map.keys()).forEach(k=>{const b=map.get(k);if(dk.has(b.no+"|"+b.iso))map.delete(k)})}
   if(data.bills.length)Array.from(map.keys()).forEach(k=>{const b=map.get(k);if(b._synced===true&&!cn.has(k)&&Date.now()-new Date(b.iso)>120000)map.delete(k)});
   S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
   sv("vj_bills",S.bills);
