@@ -70,7 +70,7 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch
 const savedSync=ld("vj_sync",{url:DEFAULT_CLOUD_URL,last:"",delQueue:[]});
 savedSync.url=DEFAULT_CLOUD_URL;
 const S={lang:ld("vj_lang","en"),theme:ld("vj_theme","light")||"light",view:"dash",
- rates:ld("vj_rates",{g24:135000,g22:125000,g20:114000,g18:102000,silver:150000,at:new Date().toISOString()}),
+ rates:ld("vj_rates",{g24:135000,g22:125000,g20:114000,g18:102000,silver:150000,at:"1970-01-01T00:00:00.000Z"}),
  shop:ld("vj_shop",{name:"Vanshika Jewellers",addr:"Main Bazaar, Ropar, Punjab",phone:"98765 43210",gstin:"",gst:3}),
  cust:{name:"",mob:""},items:[],old:[],pay:{paid:"",mode:"cash",due:""},err:"",rh:ld("vj_rh",[]),bills:ld("vj_bills",[]),cur:null,
  prevFrom:"bill",hq:"",hd:"all",hfrom:"",hto:"",delTarget:null,
@@ -145,6 +145,8 @@ function mergeCloudData(data){
   S.bills=Array.from(map.values()).sort((a,b)=>String(b.iso||"").localeCompare(String(a.iso||"")));
   sv("vj_bills",S.bills);
  }
+ if(data&&data.shop&&data.shop.at&&String(data.shop.at)>String(S.shop.at||"")){S.shop=data.shop;sv("vj_shop",S.shop)}
+ if(data&&Array.isArray(data.ratesHist)){const m2=new Map();S.rh.concat(data.ratesHist).forEach(r=>{if(r&&r.at)m2.set(r.at,r)});S.rh=Array.from(m2.values()).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30);sv("vj_rh",S.rh)}
  if(data&&data.rates&&data.rates.at&&String(data.rates.at)>String(S.rates.at||"")){
   S.rates=data.rates;sv("vj_rates",S.rates);
  }}
@@ -156,6 +158,8 @@ async function cloudPost(payload){if(!S.sync.url||!S.pin)return false;
  return !!(j&&j.ok)}
 async function syncNow(silent){if(!S.sync.url||!S.pin||S.syncBusy)return;S.syncBusy=true;if(!(silent&&S.view==="bill"))render();
  try{
+  if(S.sync.shopPend)await pushShopBg(S.shop);
+  if(S.sync.ratesPend)await pushRatesBg(S.rates);
   const unsynced=S.bills.filter(b=>b._synced===false).map(({_synced,...rest})=>rest);
   const dels=S.sync.delQueue||[];
   if(unsynced.length||dels.length){
@@ -173,8 +177,10 @@ async function pushBillBg(b){if(!S.sync.url||!S.pin)return;
  try{const {_synced,...clean}=b;const ok=await cloudPost({action:"saveBill",bill:clean});if(ok){b._synced=true;sv("vj_bills",S.bills);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}}catch(e){}}
 async function pushDeleteBg(no){if(!S.sync.url||!S.pin)return;
  try{const ok=await cloudPost({action:"deleteBill",no});if(ok){S.sync.delQueue=(S.sync.delQueue||[]).filter(x=>x!==no);S.sync.last=new Date().toISOString();sv("vj_sync",S.sync);render()}}catch(e){}}
+async function pushShopBg(sh){if(!S.sync.url||!S.pin)return;
+ try{const ok=await cloudPost({action:"saveShop",shop:sh});S.sync.shopPend=!ok}catch(e){S.sync.shopPend=true}sv("vj_sync",S.sync)}
 async function pushRatesBg(r){if(!S.sync.url||!S.pin)return;
- try{const ok=await cloudPost({action:"saveRates",rates:r});if(ok){S.sync.last=new Date().toISOString();sv("vj_sync",S.sync)}}catch(e){}}
+ try{const ok=await cloudPost({action:"saveRates",rates:r});S.sync.ratesPend=!ok;if(ok)S.sync.last=new Date().toISOString()}catch(e){S.sync.ratesPend=true}sv("vj_sync",S.sync)}
 function closeModal(){S.delTarget=null;S.modalType="";S.restoreData=null;renderModal()}
 function askDel(no,e){if(e)e.stopPropagation();S.delTarget=no;S.modalType="del";renderModal()}
 function confirmDel(){const no=S.delTarget;closeModal();if(!no)return;
@@ -371,7 +377,7 @@ function set(){const r=S.rates,sh=S.shop,ls=S.sync.last?new Date(S.sync.last).to
  <p></p><button onclick="saveShop()">${t("save")}</button></div>
  <div class="card"><h2>${t("rhist")}</h2>${S.rh.length?S.rh.map(r=>`<div class="list"><span class="mu">${new Date(r.at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</span><span>22K ${inr(r.g22)} · ${t("silver")} ${inr(r.silver)}</span></div>`).join(""):`<p class="mu">—</p>`}</div>`}
 function saveRates(){const g=id=>Math.max(0,+$(id).value||0);S.rates={g24:g("#r24"),g22:g("#r22"),g20:g("#r20"),g18:g("#r18"),silver:g("#rs"),at:new Date().toISOString()};sv("vj_rates",S.rates);S.rh.unshift({...S.rates});S.rh=S.rh.slice(0,30);sv("vj_rh",S.rh);pushRatesBg(S.rates);go("dash")}
-function saveShop(){S.shop={name:$("#sn").value.trim()||"Vanshika Jewellers",addr:$("#sa").value,phone:$("#sp").value,gstin:$("#sg").value,gst:Math.max(0,+$("#sr").value||0)};sv("vj_shop",S.shop);go("dash")}
+function saveShop(){S.shop={name:$("#sn").value.trim()||"Vanshika Jewellers",addr:$("#sa").value,phone:$("#sp").value,gstin:$("#sg").value,gst:Math.max(0,+$("#sr").value||0),at:new Date().toISOString()};sv("vj_shop",S.shop);pushShopBg(S.shop);go("dash")}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();S.installEvt=e;render()});
 window.addEventListener("appinstalled",()=>{S.installEvt=null;render()});
 window.addEventListener("online",()=>{if(S.sync.url&&S.pin&&pendingCount()>0)syncNow(true)});
